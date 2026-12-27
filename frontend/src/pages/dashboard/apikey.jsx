@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getAuthHeaders } from "./helpers.jsx";
 
-const API_URL = (import.meta.env.API_URL || "").replace(/\/+$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 function ApiKeyTab({ sessionOrg }) {
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem("pulse_api_key"));

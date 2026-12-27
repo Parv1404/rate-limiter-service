@@ -1,5 +1,5 @@
 import { useState } from "react";
-const API_URL = (import.meta.env.API_URL || "").replace(/\/+$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 const MAX_ROUNDS = 10;
 const MAX_REQUESTS = 50;
