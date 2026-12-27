@@ -5,7 +5,7 @@ A token-bucket rate-limiting service built with Express, TypeScript, MongoDB, an
 
 To understand what rate limiting is, see [ByteByteGo](https://bytebytego.com/courses/system-design-interview/design-a-rate-limiter).
 
-**Live demo:** TODO: add your deployed link, or delete this line
+**Live demo:** [https://pulse-rate-limiter.onrender.com](https://pulse-rate-limiter.onrender.com) (sign up with your email to get an API key and access the dashboard)
 
 ## Table of Contents
 
@@ -131,7 +131,7 @@ Rate-limiter-service/
 ### 1. Clone the repo
  
 ```bash
-git clone TODO_your_repo_url
+git clone https://github.com/Parv1404/Rate-limiter-service.git
 cd Rate-limiter-service
 ```
  
