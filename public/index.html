@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Pulse / Rate limiter</title>
+    <!-- Prevent flash of wrong theme: apply stored preference before paint -->
+    <script>
+      (function () {
+        var stored = localStorage.getItem("pulse_theme");
+        var theme = stored === "dark" || stored === "light"
+          ? stored
+          : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BUicMv-p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DKmj6KP4.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+  </body>
+</html>
