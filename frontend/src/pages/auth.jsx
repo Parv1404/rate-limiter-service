@@ -152,9 +152,12 @@ function AuthPage({ mode }) {
 			if(result.api_key) {
 				sessionStorage.setItem("pulse_api_key", result.api_key);
 			}
+
+			
 			
 			setTimeout(() => {
-				window.location.assign("/dashboard");
+				window.history.replaceState({}, "", "/dashboard/shell");
+				window.location.assign("/dashboard/shell");
 			}, 700);
 		} catch (error) {
 			setStatus({ type: "error", message: error.message || "Failed to verify OTP." });
