@@ -172,7 +172,7 @@ export const resendOTP = async (req: Request, res: Response) => {
         },
       }
     );
-
+    /*Comment this block for local development*/ 
     await transporter.transactionalEmails.sendTransacEmail({
       subject: "New Verification OTP - Pulse",
       sender: {
@@ -192,6 +192,25 @@ export const resendOTP = async (req: Request, res: Response) => {
         </div>
       `,
     });
+    
+    /*************Uncomment this block for local development ****************** */
+
+    // await transporter.sendMail({
+    //         from: process.env.EMAIL_USER,
+    //         to: normalizedEmail,
+    //         subject: "New Verification OTP - Pulse",
+    //         text: `Your new OTP is ${otp}. It expires in 5 minutes.`,
+    //         html: `
+    //     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #ddd9cf; border-radius: 8px; background: #fffdf8; color: #20231f;">
+    //       <h2 style="margin-top: 0; color: #20231f;">New Verification Code</h2>
+    //       <p style="font-size: 14px; color: #7b8078; line-height: 1.5;">Here is your new verification code for Pulse:</p>
+    //       <div style="margin: 24px 0; padding: 18px; text-align: center; background: #f4f0e7; border-radius: 6px; letter-spacing: 6px; font-size: 32px; font-weight: bold; font-family: monospace; color: #237b52;">
+    //         ${otp}
+    //       </div>
+    //       <p style="font-size: 13px; color: #7b8078; line-height: 1.5;">This code will expire in <strong>5 minutes</strong>.</p>
+    //     </div>
+    //   `,
+    //     });
 
     return res.status(200).json({ message: "New verification code sent successfully" });
   } catch (error) {

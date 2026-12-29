@@ -65,6 +65,11 @@ Rate-limiter-service/
 │   └── images/
 │       └── dashboard.png
 ├── frontend/
+|   ├── public/
+|   |     ├──  apple-touch-icon.png
+|   |     |  favicon-16x16.png
+|   |     |  favicon-32x32.png
+|   |     |  site.webmanifest
 │   ├── src/
 │   │   ├── pages/
 │   │   │   ├── dashboard/
@@ -127,6 +132,7 @@ Rate-limiter-service/
  
 - Node.js with npm
 - MongoDB (local instance or MongoDB Atlas)
+- In production, this application currently uses the Brevo email service. Inorder to use the email service for local development, simply uncomment the blocks in `server/src/config/mailer.ts`, `server/src/controllers/signUp.controller.ts` and `server/src/controllers/verifyOTP.controller.ts` and comment the blocks that use Brevo client or setup the Brevo configuration. You can also use your own email service by modifying the mailer configuration.
  
 ### 1. Clone the repo
  

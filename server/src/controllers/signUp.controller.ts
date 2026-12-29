@@ -97,6 +97,8 @@ export const signUpHandler = async (req: Request, res: Response) => {
       { upsert: true }
     );
 
+    /*************Uncomment this block for local development ****************** */
+
     // await transporter.sendMail({
     //   from: process.env.EMAIL_USER,
     //   to:   trimmedEmail,
@@ -114,6 +116,8 @@ export const signUpHandler = async (req: Request, res: Response) => {
       // `,
     // });
 
+    /*** Comment this block for local development ***/
+    
     await transporter.transactionalEmails.sendTransacEmail({
       subject: "Email Verification OTP - Pulse",
       sender: {
