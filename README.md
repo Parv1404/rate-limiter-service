@@ -447,6 +447,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 **Parv Aggarwal**
 B.Tech CSE, HBTU Kanpur
  
-[LinkedIn](www.linkedin.com/in/parv-aggarwal-85519431a) | [GitHub](https://github.com/Parv1404)
+[LinkedIn](https://www.linkedin.com/in/parv-aggarwal-85519431a) | [GitHub](https://github.com/Parv1404)
 
 
