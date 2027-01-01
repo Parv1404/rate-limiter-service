@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { getAuthHeaders } from "./helpers.jsx";
 
+const API_URL = import.meta.env.VITE_API_URL || "";
+
 const EMPTY_FORM = { user_tier: "", refill_rate: "", burst_size: "" };
 
 function TiersTab({ sessionOrg: propSessionOrg }) {
@@ -20,7 +22,7 @@ function TiersTab({ sessionOrg: propSessionOrg }) {
     if (!activeOrg) return;
     setLoadState("loading");
     try {
-      const res = await fetch("/api/admin/tiers", {
+      const res = await fetch(`${API_URL}/api/admin/tiers`, {
         headers: getAuthHeaders(),
       });
       if (!res.ok) throw new Error();
@@ -71,7 +73,7 @@ function TiersTab({ sessionOrg: propSessionOrg }) {
     if (!payload.user_tier) return;
     setSaveState("saving");
     try {
-      const res = await fetch("/api/admin/tiers", {
+      const res = await fetch(`${API_URL}/api/admin/tiers`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -94,7 +96,7 @@ function TiersTab({ sessionOrg: propSessionOrg }) {
     if (!deleteTarget) return;
     try {
       const res = await fetch(
-        `/api/admin/tiers/${encodeURIComponent(deleteTarget.user_tier)}`,
+        `${API_URL}/api/admin/tiers/${encodeURIComponent(deleteTarget.user_tier)}`,
         {
           method: "DELETE",
           headers: getAuthHeaders(),
@@ -236,12 +238,12 @@ function TiersTab({ sessionOrg: propSessionOrg }) {
           </label>
 
           <label className="field">
-            <span>Refill rate <span className="field-unit">(tokens / second)</span></span>
+            <span>Refill rate() <span className="field-unit">(tokens / second)</span></span>
             <input
               type="number"
               min="0.000001"
               step="any"
-              placeholder="e.g. 10"
+              placeholder="e.g. 0.08333"
               value={form.refill_rate}
               onChange={(e) => setForm((f) => ({ ...f, refill_rate: e.target.value }))}
               required
